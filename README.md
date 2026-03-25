@@ -1,1 +1,19 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/lIa9NM2d)
+# FED25 JavaScript – School project
+
+## Group
+**Webshop Project**  
+Members: Ellen Andersson, Sandra Coco, Janisa Johansson
+
+This is a simple webshop created as part of the JavaScript course.  
+The project allows users to:  
+- Browse products with images, names, prices, and stock status.  
+- Add and remove products in a shopping cart with dynamic quantity.  
+- View cart totals and proceed to checkout.  
+- Fill in required checkout details.  
+- Persist the cart using Local Storage.  
+- Bonus: Adjust quantity directly in the cart with +/- buttons.  
+- Sort products by name, see in-stock counts, and highlight products on sale.  
+
+All code is written in TypeScript using Vite, with responsive design and semantic HTML.
+
+**Live Demo:** [CandyQueen Webshop](https://candyqueen.netlify.app/)
