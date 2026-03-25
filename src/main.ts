@@ -218,11 +218,11 @@ navCartBtn?.addEventListener("click", () => {
   const isOpen = cartSection?.classList.contains("open");
   if (isOpen) {
     closeWindow(cartSection);
-    } else {
+  } else {
     cartSection?.classList.add("open");
     header?.classList.remove("sticky-top");
     cartSection?.scrollIntoView({ behavior: "smooth" });
-    
+
     if (window.innerWidth < 768) {
       productList!.style.display = "none";
       checkoutSection?.classList.remove("open");
@@ -241,7 +241,7 @@ checkoutBtn?.addEventListener("click", () => {
     cartSection?.classList.remove("open");
     productList!.style.display = "none";
   }
-  checkoutSection?.scrollIntoView({ behavior: "smooth", block: "start"});
+  checkoutSection?.scrollIntoView({ behavior: "smooth", block: "start" });
 });
 
 //Close window
@@ -295,8 +295,8 @@ getAllProducts()
 
       const saleEl = card.querySelector<HTMLParagraphElement>(".card-sale");
       saleEl!.innerText = product.on_sale === true
-      ? "Nedsatt pris, passa på!"
-      : "";
+        ? "Nedsatt pris, passa på!"
+        : "";
 
       saleEl!.classList[product.on_sale ? "remove" : "add"]("d-none");
 
@@ -310,6 +310,13 @@ getAllProducts()
 
   .catch(error => {
     console.error("Kunde inte hämta produkter:", error);
+    if (container) {
+      container.innerHTML = `
+        <div class="alert alert-danger text-center" role="alert">
+          Kunde inte ladda produkterna. Vänligen försök igen senare.
+        </div>
+      `;
+    }
   });
 
 container?.addEventListener("click", (e) => {
@@ -333,20 +340,20 @@ container?.addEventListener("click", (e) => {
       modalImage.src = BASE + product.data.images.large;
       modalImage.alt = product.data.name;
 
-      stockQty.innerText = product.data.stock_quantity > 0 
+      stockQty.innerText = product.data.stock_quantity > 0
         ? "I lager: " + product.data.stock_quantity
         : "Tyvärr, slut i lager";
 
       stockQty.className = product.data.stock_quantity > 10 ? "bg-success"
-      : product.data.stock_quantity > 5 ? "bg-warning"
-      : "bg-danger";
+        : product.data.stock_quantity > 5 ? "bg-warning"
+          : "bg-danger";
 
       sale.innerText = product.data.on_sale
-      ? "Nedsatt pris, passa på!"
-      : "";
+        ? "Nedsatt pris, passa på!"
+        : "";
 
       sale.classList[product.data.on_sale ? "remove" : "add"]("d-none");
-      
+
       productModal.show();
     });
   }
